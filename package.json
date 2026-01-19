@@ -1,5 +1,5 @@
 {
-  "name": "splitwise-tracker",
+  "name": "mtrac",
   "version": "0.1.0",
   "private": true,
   "scripts": {
@@ -9,9 +9,16 @@
     "lint": "eslint"
   },
   "dependencies": {
+    "@prisma/client": "^5.10.0",
+    "axios": "^1.13.2",
+    "date-fns": "^4.1.0",
+    "framer-motion": "^12.27.0",
+    "lucide-react": "^0.562.0",
     "next": "16.1.3",
+    "prisma": "^5.10.0",
     "react": "19.2.3",
-    "react-dom": "19.2.3"
+    "react-dom": "19.2.3",
+    "recharts": "^3.6.0"
   },
   "devDependencies": {
     "@types/node": "^20",

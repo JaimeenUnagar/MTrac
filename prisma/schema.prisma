@@ -1,0 +1,38 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Entity {
+  id           String        @id @default(cuid())
+  name         String
+  description  String?
+  transactions Transaction[]
+  createdAt    DateTime      @default(now())
+  updatedAt    DateTime      @updatedAt
+}
+
+model Transaction {
+  id          String   @id @default(cuid())
+  title       String
+  amount      Float
+  date        DateTime @default(now())
+  category    String?
+  source      String   // "SPLITWISE" or "MANUAL"
+  groupName   String?  // Splitwise Group Name
+  currency    String   @default("USD")
+  createdBy   String?  // Who posted the transaction
+  externalId  String?  // Splitwise ID
+  type        String   @default("EXPENSE") // "EXPENSE" or "INCOME"
+  entityId    String?
+  entity      Entity?  @relation(fields: [entityId], references: [id])
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
